@@ -1,0 +1,1016 @@
+/* Prevent text selection, copying, and context menu */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none; /* Safari, iOS, and older Chrome */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard syntax */
+
+  -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+  -webkit-touch-callout: none; /* Disable callout menu on iOS */
+}
+body {
+  background-color: #222;
+  overflow-y: hidden;
+  display: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  body {
+    background: var(--bg-dark);
+    background-position: center;
+    background-repeat: repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    /* overflow-y: hidden; */
+  }
+  .navbar {
+    width: 100%;
+    height: 65px;
+    margin-top: 5px;
+    /* background-color: lime; */
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    justify-content: space-between;
+  }
+  .navbar i {
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+  }
+  .settingpage {
+    cursor: pointer;
+    gap: 20px;
+    position: absolute;
+    display: none;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    background-color: wheat;
+    padding: 15px;
+    flex-direction: column;
+  }
+  .settingpagenavbar {
+    width: 100%;
+    height: 50px;
+    /* background-color: lime; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .settingpagenavbar i {
+    font-size: 1.5rem;
+    color: white;
+  }
+  .savetheme {
+    box-shadow: var(--shadow-s);
+    width: 55px;
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+  .namechange h4 {
+    margin-bottom: 10px;
+    font-family: "Exo 2";
+    color: rgba(0, 0, 0, 0.733);
+  }
+  .app-card-holder {
+    width: 100%;
+    display: flex;
+    padding: 25px;
+    align-items: center;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 30px;
+    box-shadow: var(--shadow-l);
+  }
+  .app-card-title {
+    /* background-color: lime; */
+    font-family: "Exo 2";
+  }
+  .app-card-p {
+    margin: 10px;
+    color: rgba(0, 0, 0, 0.726);
+    font-family: "Exo 2";
+  }
+  .app-card {
+    width: 100%;
+    padding: 25px;
+    background-color: var(--bg-dark);
+    border-radius: 30px;
+    box-shadow: var(--shadow-m);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* --- Header Section (Good morning! and Add button) --- */
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .greeting {
+    font-size: 18px;
+    color: black;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    font-family: "Exo 2";
+  }
+
+  .add-button {
+    width: 70px;
+    height: 70px;
+    background-color: transparent;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    color: black;
+    font-weight: 300;
+    cursor: pointer;
+    box-shadow: var(--shadow-s);
+  }
+
+  /* --- Search Bar --- */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: transparent;
+    border-radius: 20px;
+    box-shadow: var(--shadow-s);
+  }
+
+  .search-icon {
+    font-size: 16px;
+    margin-right: 10px;
+  }
+
+  .search-line {
+    width: 40%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+  }
+
+  /* --- Tasks Container --- */
+  .tasks-container {
+    flex-grow: 1;
+    background-color: transparent;
+    border-radius: 20px;
+    padding: 15px 20px;
+    box-shadow: var(--shadow-s);
+  }
+
+  .tasks-header {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(0, 0, 0, 0.8);
+    margin-bottom: 15px;
+    font-family: "Exo 2";
+  }
+
+  .list-icon {
+    margin-right: 8px;
+    font-size: 20px;
+  }
+
+  .task-placeholder-line {
+    width: 90%;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+
+  .task-placeholder-line.short {
+    width: 60%;
+  }
+  .themecolorpicker {
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    padding-top: 15px;
+    gap: 15px;
+    border-radius: 20px;
+    align-items: flex-end; /* Align text at the bottom */
+  }
+
+  /* 1. Hide the actual radio input */
+  .themecolorpicker input[type="radio"] {
+    display: none;
+  }
+
+  /* 2. Style the general look of an option */
+  .color-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding: 5px; /* For the pill padding */
+    border-radius: 40px; /* For the pill shape */
+    transition: all 0.3s ease;
+  }
+
+  /* 3. Style the colored circles */
+  .color-circle {
+    display: block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color); /* Uses the inline style color */
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1); /* Optional: slight border/shadow for definition */
+    margin-bottom: 5px; /* Space between circle and text */
+  }
+
+  /* 4. Style the text underneath */
+  .color-text {
+    font-size: 14px;
+    color: #666; /* Default text color */
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease;
+    /* Move text to be positioned at the bottom center */
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* --- SELECTION (CHECKED) STYLES --- */
+
+  #color1:checked + .color-option {
+    box-shadow: 0 0 0 2px #ffd5a6;
+    background-color: #4ac7f21a;
+  }
+  #color1:checked + .color-option .color-text {
+    color: #ffd5a6;
+  }
+  #color2:checked + .color-option {
+    box-shadow: 0 0 0 2px #f5e79f;
+    background-color: #4ac7f21a;
+  }
+  #color2:checked + .color-option .color-text {
+    color: #f5e79f;
+  }
+
+  #color3:checked + .color-option {
+    box-shadow: 0 0 0 2px #f5e79f;
+    background-color: #5ed6781a;
+  }
+  #color3:checked + .color-option .color-text {
+    color: #f5e79f;
+  }
+
+  #color4:checked + .color-option {
+    box-shadow: 0 0 0 2px #bef6ba;
+    background-color: #e652871a;
+  }
+  #color4:checked + .color-option .color-text {
+    color: #bef6ba;
+  }
+
+  #color5:checked + .color-option {
+    box-shadow: 0 0 0 2px #efd6ff;
+    background-color: #926bf71a;
+  }
+  #color5:checked + .color-option .color-text {
+    color: #efd6ff;
+  }
+  #color6:checked + .color-option {
+    box-shadow: 0 0 0 2px #b9e6ff;
+    background-color: #ff9b7d1a;
+  }
+  #color6:checked + .color-option .color-text {
+    color: #b9e6ff;
+  }
+
+  #color7:checked + .color-option {
+    box-shadow: 0 0 0 2px #a8ece9;
+    background-color: #7bcfa61a;
+  }
+  #color7:checked + .color-option .color-text {
+    color: #a8ece9;
+  }
+
+  #color8:checked + .color-option {
+    box-shadow: 0 0 0 2px #f98b6f;
+    background-color: #f2d96b1a;
+  }
+  #color8:checked + .color-option .color-text {
+    color: #f98b6f;
+  }
+  .timetitle {
+    width: 100%;
+    height: 50px;
+    /* background-color: tomato; */
+    padding-left: 20px;
+  }
+  .greetingtitle {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: "Exo 2";
+    letter-spacing: 2px;
+    width: 100%;
+  }
+  .cantfoundp {
+    font-family: "Exo 2";
+  }
+  .ulholder {
+    width: 100%;
+    height: 220px;
+    /* background-color: lime; */
+    display: flex;
+    padding: 10px 10px;
+    gap: 15px;
+    align-items: center;
+    overflow-x: hidden;
+  }
+  .ulbox {
+    width: 150px;
+    position: relative;
+    background-color: #cbebf6;
+    height: 100%;
+    flex-shrink: 0;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Permanent Marker", "Exo 2";
+    box-shadow: var(--shadow-m);
+    cursor: pointer;
+  }
+  .ulboxdefault {
+    width: 150px;
+    background-color: #cbebf6;
+    height: 100%;
+    flex-shrink: 0;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Exo 2";
+    box-shadow: var(--shadow-m);
+    cursor: pointer;
+  }
+  .iconholder {
+    font-size: 3.5rem;
+    width: 100px;
+    height: 100px;
+    background-color: transparent;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-m);
+  }
+  .iconholderdefault {
+    color: #555;
+    font-size: 4rem;
+    width: 100px;
+    height: 100px;
+    background-color: transparent;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-m);
+  }
+  .h1text {
+    font-size: 2rem;
+    font-family: "Exo 2";
+  }
+  .searchdiv {
+    margin-top: 10px;
+    width: 100%;
+    height: 50px;
+    /* background-color: lime; */
+    display: flex;
+    justify-content: center;
+  }
+  .searchbar {
+    position: relative;
+    width: 90%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .searchbar input {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    border: none;
+    padding-left: 45px;
+    font-size: 1.3rem;
+    color: white;
+    border-radius: 40px;
+    background: #3333337a;
+    box-shadow: var(--shadow-l);
+  }
+  .serch {
+    position: absolute;
+    top: 50%;
+    left: 25px;
+    transform: translate(-50%, -50%);
+    color: white;
+  }
+  .clobtn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translate(-50%, -50%);
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.212);
+    cursor: pointer;
+  }
+  .clobtn i {
+    text-align: center;
+    font-size: 15px;
+    color: rgb(255, 255, 255);
+  }
+  .mobilenav::-webkit-scrollbar {
+    width: 6px;
+  }
+  .mobilenav {
+    overflow-y: auto;
+    margin-top: 15px;
+    gap: 15px;
+    width: 100%;
+    height: 600px;
+    background-color: white;
+    z-index: 2;
+    border-radius: 50px 50px 0px 0px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 10px;
+  }
+  .mobilebarholder {
+    position: relative;
+    flex-direction: column;
+    width: 100%;
+    padding: 5px;
+    /* background-color: limegreen; */
+    border-radius: 25px;
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+  }
+  .mobilenavtitle {
+    width: 100%;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    /* text-align: center; */
+    /* background-color: lime; */
+  }
+  .mobilenavtitle h1 {
+    font-family: "Exo 2";
+  }
+  .lifromulbox {
+    width: 100%;
+    height: 85px;
+    background-color: whitesmoke;
+    box-shadow: var(--shadow-s);
+    border-radius: 50px;
+    display: flex;
+    padding: 10px;
+    overflow: hidden;
+    align-items: center;
+    position: relative;
+  }
+  .lifromulbox .iconforli {
+    width: 70px;
+    height: 70px;
+    background-color: transparent;
+    box-shadow: var(--shadow-m);
+    border-radius: 50%;
+    font-size: 40px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .lifromulbox .userinputname {
+    margin-left: 10px;
+    overflow-x: auto;
+    width: 63%;
+  }
+  .userinputname::-webkit-scrollbar {
+    height: 5px;
+    border-radius: 20px;
+    background-color: rgba(218, 218, 218, 0.555);
+  }
+  .userinputname::-webkit-scrollbar-thumb {
+    background-color: rgba(138, 138, 138, 0.589);
+    border-radius: 20px;
+  }
+
+  .userinputname h1 {
+    font-family: "Exo 2";
+    font-size: 1.5rem;
+    color: black;
+  }
+  .userinputname p {
+    opacity: 0.7;
+    font-family: "Exo 2";
+  }
+  .lifromulbox label,
+  .search-result-arrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    position: absolute;
+    right: 30px;
+    font-size: 1.5rem;
+    border-radius: 6px;
+    background-color: rgba(245, 245, 245, 0.95);
+  }
+  .trashbin-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    background: #ff6b6b;
+    font-size: 1rem;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  label .userinputcb {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  label div {
+    width: 35px;
+    height: 35px;
+    border: 2px solid var(--bg-dark);
+    border-radius: 6px;
+    display: inline-block;
+    transition: 0.2s;
+    position: relative;
+  }
+  label .userinputcb:checked + div {
+    background: var(--bg-dark);
+    border-color: var(--bg-dark);
+  }
+  label .userinputcb:checked + div::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 19px;
+    border: solid rgba(0, 0, 0, 0.753);
+    border-width: 0 4px 4px 0;
+    left: 9px;
+    top: 1.5px;
+    transform: rotate(45deg);
+  }
+  .ulboxgendiv {
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y;
+    padding: 0px 10px;
+    position: absolute;
+    z-index: 3;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background-color: #cbebf6;
+  }
+  .ulboxnav i {
+    font-size: 25px;
+    color: white;
+  }
+  .titlefromulbox {
+    width: 100%;
+    height: 65px;
+    /* background-color: lime; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+  }
+  .titlefromulbox h1 {
+    font-size: clamp(16px, 10vw, 40px);
+    color: white;
+    font-family: "Exo 2";
+  }
+  .liholderfromulbox {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* background-color: lime; */
+    gap: 10px;
+    font-family: "Exo 2";
+    -webkit-overflow-scrolling: touch !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+  }
+  .taskholderforulbox {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: white;
+    border-radius: 50px 50px 0px 0px;
+    padding: 30px;
+    font-family: "Exo 2";
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 50px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .liscrollcontainer::-webkit-scrollbar {
+    width: 6px;
+  }
+  .liscrollcontainer {
+    flex: 1;
+    min-height: 200px;
+    overflow-y: auto;
+    padding-top: 20px;
+    padding-bottom: 120px;
+  }
+  .taskholderforulbox .H1 {
+    color: #037fa8;
+  }
+  .iconforli span {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 28px;
+    border: solid #037fa8;
+    border-width: 0 5px 5px 0;
+    left: 37px;
+    top: 28px;
+    transform: rotate(45deg);
+  }
+  .uleditbox {
+    display: none;
+    position: absolute;
+    background-color: rgba(12, 0, 0, 0.2);
+    backdrop-filter: blur(0.1rem);
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    padding-top: 100px;
+    z-index: 3;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .uleditbox::-webkit-scrollbar {
+    width: 6px;
+  }
+  .uleditboxholder {
+    position: relative;
+    width: 100%;
+    background-color: white;
+    padding: 15px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: var(--shadow-l);
+  }
+  .uleditboxholder h1 {
+    font-size: 23px;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 25px;
+    font-weight: 700;
+  }
+  .uleditboxtext {
+    width: 100%;
+    height: 75px;
+    outline: none;
+    border: 1px solid rgba(0, 0, 0, 0.082);
+    border-radius: 25px;
+    background-color: #fff6df;
+    padding: 0px 25px;
+    font-size: 23px;
+  }
+  .deletebox {
+    border-radius: 20px;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 41%);
+    backdrop-filter: blur(0.1rem);
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+  .deletebox i {
+    font-size: 5rem;
+    color: rgba(255, 0, 0, 0.623);
+  }
+  .pickcolor,
+  .iconpicker {
+    width: 100%;
+  }
+  .pickcolor h3,
+  .iconpicker h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: rgba(0, 0, 0, 0.6);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .pickcolorbox,
+  .iconpickerbox {
+    display: flex;
+    justify-content: space-evenly;
+    background: #fff6df;
+    border: 1px solid rgba(0, 0, 0, 0.082);
+    padding: 12px 16px;
+    border-radius: 18px;
+    width: 100%;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .boxholder {
+    width: 100%;
+    display: flex;
+    gap: 7px;
+    display: flex;
+    justify-content: space-around;
+  }
+  .pickcolorbox label,
+  .iconpickerbox label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pickcolorbox input,
+  .iconpickerbox input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .pickcolorbox label div,
+  .iconpickerbox label div {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-s);
+    outline: none;
+  }
+  .iconpickerbox label div {
+    font-size: 1.8rem;
+    display: grid;
+    place-items: center;
+    background-color: wheat;
+  }
+  .pickcolorbox input:checked + div {
+    border-color: #111;
+    transform: scale(1.1);
+  }
+  .iconpickerbox input:checked + div {
+    border-color: #febe50;
+    transform: scale(1.1);
+  }
+  .colorbox {
+    background: var(--own-color);
+  }
+  .createbtnforulbox {
+    z-index: 10;
+    width: 100%;
+    height: 65px;
+    background-color: orange;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-m);
+    cursor: pointer;
+  }
+  .createbtnforulbox h1 {
+    margin: 0;
+    color: white;
+  }
+  .iconuleditbox {
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2.5rem;
+    background-color: #fae2b8;
+    box-shadow: var(--shadow-m);
+  }
+  .closebtnfromulbox {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    color: #333;
+    font-size: 1.3rem;
+    display: grid;
+    place-items: center;
+    box-shadow: 0px 12px 12px #00000015;
+    cursor: pointer;
+  }
+  .deletewarningdiv {
+    position: absolute;
+    background-color: rgba(12, 0, 0, 0.2);
+    backdrop-filter: blur(0.1rem);
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+  .deletewarning {
+    gap: 10px;
+    width: 80%;
+    border-radius: 20px;
+    background-color: #ffe092;
+    box-shadow: var(--shadow-l);
+    padding: 20px;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: "Exo 2";
+  }
+  .deletewarning p {
+    text-align: center;
+    color: rgba(0, 0, 0, 0.582);
+  }
+  .deleteicon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--shadow-s);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    color: rgba(255, 0, 0, 0.623);
+  }
+  .btnholder {
+    margin-top: 10px;
+    /* background-color: lime; */
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+  }
+  .deletebtn,
+  .cancelbtn {
+    width: 45%;
+    height: 50px;
+    border-radius: 15px;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-m);
+  }
+  .deletebtn {
+    background-color: rgba(255, 31, 31, 0.8);
+    color: white;
+  }
+  .cancelbtn {
+    background-color: rgba(255, 255, 255, 0.5);
+    color: black;
+  }
+  .titlefromulboxcreatebtn {
+    cursor: pointer;
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .titlefromulboxcreatebtn i {
+    font-size: 2.5rem;
+  }
+  .listcreatorholder {
+    z-index: 10;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(12, 0, 0, 0.2);
+    backdrop-filter: blur(0.1rem);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .listcreator {
+    position: relative;
+    width: 100%;
+    gap: 20px;
+    background-color: white;
+    box-shadow: var(--shadow-l);
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .listcreatortitle {
+    margin-right: 30px;
+    font-family: "Exo 2";
+    text-align: center;
+    color: black;
+  }
+  .listcreatortext {
+    width: 100%;
+    height: 75px;
+    outline: none;
+    border: 1px solid rgba(0, 0, 0, 0.082);
+    border-radius: 25px;
+    background-color: wheat;
+    padding: 0px 25px;
+    font-size: 23px;
+  }
+  .listcreatorcreatebtn {
+    width: 100%;
+    height: 75px;
+    border: none;
+    background-color: orange;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-m);
+    color: black;
+    cursor: pointer;
+    font-size: 1.5rem;
+  }
+  .listcreatorclosebtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    color: black;
+    font-size: 1.3rem;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-s);
+    cursor: pointer;
+  }
+}

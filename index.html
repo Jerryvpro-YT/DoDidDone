@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Do-Did-Done</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="root.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <i class="fa-solid fa-gear" id="settingpagebtn"></i>
+      <i class="fa-solid fa-circle-plus" id="ulboxgen"></i>
+    </div>
+
+    <div class="settingpage" id="settingpage">
+      <div class="settingpagenavbar">
+        <i class="fa-solid fa-circle-chevron-left" id="settingpageclostbtn"></i>
+        <button class="savetheme" id="savethemebtn">Save</button>
+      </div>
+
+      <div class="app-card-holder">
+        <h1 class="app-card-title">Choose Theme</h1>
+        <p class="app-card-p">See your theme in action</p>
+        <div class="app-card" id="appcard">
+          <div class="header">
+            <div class="greeting">☀️ Good morning!</div>
+            <div class="add-button">+</div>
+          </div>
+
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <div class="search-line"></div>
+          </div>
+
+          <div class="tasks-container">
+            <div class="tasks-header">
+              <span class="list-icon">📝</span>
+              Today's Tasks
+            </div>
+            <div class="task-placeholder-line"></div>
+            <div class="task-placeholder-line short"></div>
+          </div>
+        </div>
+        <div class="themecolorpicker">
+          <input type="radio" id="color1" name="themecolor" value="color1" />
+          <label for="color1" class="color-option">
+            <span class="color-circle" style="--color: #ffcacb"></span>
+          </label>
+
+          <input type="radio" id="color2" name="themecolor" value="color2" />
+          <label for="color2" class="color-option">
+            <span class="color-circle" style="--color: #ffd5a6"></span>
+          </label>
+
+          <input type="radio" id="color3" name="themecolor" value="color3" />
+          <label for="color3" class="color-option">
+            <span class="color-circle" style="--color: #f5e79f"></span>
+          </label>
+
+          <input type="radio" id="color4" name="themecolor" value="color4" />
+          <label for="color4" class="color-option">
+            <span class="color-circle" style="--color: #bef6ba"></span>
+          </label>
+
+          <input type="radio" id="color5" name="themecolor" value="color5" />
+          <label for="color5" class="color-option">
+            <span class="color-circle" style="--color: #efd6ff"></span>
+          </label>
+
+          <input type="radio" id="color6" name="themecolor" value="color6" />
+          <label for="color6" class="color-option">
+            <span class="color-circle" style="--color: #b9e6ff"></span>
+          </label>
+
+          <input type="radio" id="color7" name="themecolor" value="color7" />
+          <label for="color7" class="color-option">
+            <span class="color-circle" style="--color: #a8ece9"></span>
+          </label>
+
+          <input type="radio" id="color8" name="themecolor" value="color8" />
+          <label for="color8" class="color-option">
+            <span class="color-circle" style="--color: #f98b6f"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deletewarning -->
+    <div class="deletewarningdiv" id="deletewarningdiv">
+      <div class="deletewarning">
+        <div class="deleteicon"><i class="fa-solid fa-trash-can"></i></div>
+        <h1 id="deletewarningh1"></h1>
+        <p>4 lists will be deleted. This cannot be undone.</p>
+        <div class="btnholder">
+          <button class="cancelbtn" id="cancelbtn">Cancel</button>
+          <button class="deletebtn" id="deletebtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WELCOME TITLE -->
+    <div class="timetitle">
+      <div class="greetingtitle" id="greetingtitle">☀️ Good morning!</div>
+    </div>
+
+    <!-- CATEGORY BOXES -->
+    <div class="ulholder" id="ulholder">
+      <div class="ulboxdefault" id="ulboxdefault">
+        <div class="iconholderdefault"><i class="fa-solid fa-plus"></i></div>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="searchdiv">
+      <div class="searchbar">
+        <input type="text" id="searchInput" />
+        <i class="fa-solid fa-magnifying-glass serch"></i>
+        <button class="clobtn" id="clearSearchBtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- CREATE CATEGORY BOX -->
+    <div class="uleditbox" id="ulEditBox">
+      <div class="uleditboxholder">
+        <div class="iconuleditbox" id="topicon"></div>
+        <h1>Create Something Fun!🎉</h1>
+
+        <input
+          type="text"
+          class="uleditboxtext"
+          placeholder="What's it called?"
+          id="boxname"
+        />
+
+        <!-- COLOR PICKER -->
+        <div class="pickcolor">
+          <h3>COLOR</h3>
+          <div class="pickcolorbox">
+            <div class="boxholder">
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #ff6b6b, #ff4b3a)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #ffd86b, #ffd12b)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #d7b8ff, #c99bff)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #ffd3e8, #ffb6d0)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #bff3d6, #9fe9c0)"
+                ></div>
+              </label>
+            </div>
+
+            <div class="boxholder">
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #ffc9a8, #ffb08a)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #c7a17a, #b08968)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #b6cbbd, #9fb4a7)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #c9d6e3, #b3c4d6)"
+                ></div>
+              </label>
+
+              <label>
+                <input type="radio" name="color" />
+                <div
+                  class="colorbox"
+                  id="colorbox"
+                  style="--own-color: linear-gradient(180deg, #d8cfe8, #bfb2d9)"
+                ></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ICON PICKER -->
+        <div class="iconpicker">
+          <h3>ICON</h3>
+          <div class="iconpickerbox">
+            <div class="boxholder">
+              <label>
+                <input
+                  type="radio"
+                  id="iconid"
+                  name="icon"
+                  data-icon="fitness"
+                />
+                <div>💪</div>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  id="iconid"
+                  name="icon"
+                  data-icon="research"
+                />
+                <div>🔍</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="study" />
+                <div>📚</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="art" />
+                <div>🎨</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="games" />
+                <div>🎮</div>
+              </label>
+            </div>
+            <div class="boxholder">
+              <label>
+                <input
+                  type="radio"
+                  id="iconid"
+                  name="icon"
+                  data-icon="activity"
+                />
+                <div>🏃‍♂️</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="food" />
+                <div>🍎</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="job" />
+                <div>💼</div>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  id="iconid"
+                  name="icon"
+                  data-icon="flight"
+                />
+                <div>✈️</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="music" />
+                <div>🎵</div>
+              </label>
+            </div>
+            <div class="boxholder">
+              <label>
+                <input
+                  type="radio"
+                  id="iconid"
+                  name="icon"
+                  data-icon="shopping"
+                />
+                <div>🛒</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="gift" />
+                <div>💝</div>
+              </label>
+              <!-- ADDED 3 MORE EMOJIS -->
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="home" />
+                <div>🏠</div>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  id="iconid"
+                  name="icon"
+                  data-icon="health"
+                />
+                <div>❤️</div>
+              </label>
+              <label>
+                <input type="radio" id="iconid" name="icon" data-icon="money" />
+                <div>💰</div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="createbtnforulbox" id="createbtnforulbox">
+          <h1>Let's Go!🚀</h1>
+        </div>
+
+        <button class="closebtnfromulbox" id="closebtnfromulbox">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobilenav">
+      <div class="mobilebarholder" id="mobilebarholder"></div>
+    </div>
+
+    <div class="listcreatorholder" id="listcreatorholder">
+      <div class="listcreator">
+        <h1 class="listcreatortitle">What's your plan?</h1>
+        <input
+          type="text"
+          placeholder="What's it called?"
+          class="listcreatortext"
+          id="listcreatortext"
+        />
+        <button class="listcreatorcreatebtn" id="listcreatorcreatebtn">
+          Create
+        </button>
+        <button class="listcreatorclosebtn" id="listcreatorclosebtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+  </body>
+</html>
